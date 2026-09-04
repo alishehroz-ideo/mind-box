@@ -17,11 +17,13 @@
         overflow: hidden; background: #0e0e12;
       }
 
-      /* Full-viewport shell. Solid dark = clean loading backdrop + clean letterbox bars.
-         (No hero image: square game art looks oversized stretched into the side bars.) */
+      /* Full-viewport shell. The blurred key art tells the player WHICH game is loading; the
+         #0e0e12 underneath is the fallback until the JPG arrives and is what paints the letterbox
+         bars, so it must stay identical to GROUND in Tools/bake_loading_bg.py.
+         `cover`, never `100% 100%`: cover crops, stretch distorts. */
       #unity-container {
         position: fixed; inset: 0;
-        background: #0e0e12;
+        background: #0e0e12 url('TemplateData/loading-bg.jpg') center / cover no-repeat;
       }
 
       /* Canvas is positioned by JS (letterbox). Must be TRANSPARENT so the backdrop shows
@@ -102,7 +104,7 @@
       // shows THIS game's own icon while the build downloads. Fire-and-forget: nothing awaits it,
       // so the Unity download is never delayed; every failure path falls back to the static icon.
       (function loadTenantIcon() {
-        var DEFAULT_API_BASE = "https://api.g-b.store";   // production; staging passes ?apiBase=
+        var DEFAULT_API_BASE = "https://api.g-b.store";   // set by Tools > GameBull > Use Staging / Use Production; ?apiBase= still overrides
         var DEFAULT_GAME_ID  = "MIND_BOX";                // fallback only; ?gameId= from URL wins
         var FETCH_TIMEOUT_MS = 4000;
 
